@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### [FIXED 2026-12-18] — Resolved dependency audit failures
+
+#### Fixed
+
+- Updated locked dependency versions (including Vite) within existing `package.json` ranges so `npm audit --audit-level=moderate` passes again, and resynced the lockfile so `npm ci` accepts Tailwind's bundled WebAssembly dependencies.
+
+
 ### [ADDED 2026-12-18] — Embedded intro video in "How it works"
 
 #### Added
