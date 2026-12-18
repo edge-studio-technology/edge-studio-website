@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { statusLabels } from '../../constants/landing';
+import { IntroVideo } from './IntroVideo';
 
 const steps = [
   {
@@ -66,6 +67,8 @@ export function HowItWorksSection() {
             </li>
           ))}
         </ol>
+
+        <IntroVideo />
       </div>
     </section>
   );

@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### [ADDED 2026-12-18] — Embedded intro video in "How it works"
+
+#### Added
+
+- Added the Edge Studio introduction video below the "How it works" steps as a click-to-load embed: a self-hosted poster is shown until the visitor presses play, then the `youtube-nocookie.com` player loads.
+- Allowed `frame-src https://www.youtube-nocookie.com` in the Content Security Policy.
+
+#### Try it
+
+- Open the landing page, scroll to "How it works", and confirm no YouTube requests appear in the network tab until the play button is clicked.
+
 ### [CHANGED 2026-09-01] — Regrouped footer links into primary/legal/external rows
 
 #### Changed
