@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### [CHANGED 2026-12-21] — Hero video shown without app frame or tilt
+
+#### Changed
+
+- Removed the browser-style "app frame" (window dots and `edge-studio / overview` bar) and the -1° rotation around the hero video; it now sits flat with rounded corners and a soft shadow.
+
 ### [CHANGED 2026-12-21] — Self-hosted intro video moved into the hero
 
 #### Changed

@@ -221,13 +221,7 @@ export function LandingHero({
             y: reduceMotion ? 0 : parallaxY,
           }}
         >
-          <div className="hero-preview-frame rounded-soft p-2">
-            <div className="flex items-center gap-1.5 px-3 py-2 text-[10px] text-text-secondary">
-              <i className="size-2 rounded-full bg-feedback-error" />
-              <i className="size-2 rounded-full bg-feedback-warning" />
-              <i className="size-2 rounded-full bg-feedback-positive" />
-              <span className="ml-2">edge-studio / overview</span>
-            </div>
+          <div className="overflow-hidden rounded-soft shadow-[0_18px_45px_-28px_rgb(0_0_0/45%)]">
             <IntroVideo />
           </div>
         </motion.div>
