@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### [CHANGED 2026-12-21] — Self-hosted intro video moved into the hero
+
+#### Changed
+
+- Replaced the hero dashboard screenshot with the Edge Studio introduction video, played from a self-hosted MP4 (1080p, re-encoded from 32 MB to 4.9 MB with faststart for quick playback) with the browser's native controls (no YouTube branding).
+- Removed the video from the "How it works" section and dropped `frame-src https://www.youtube-nocookie.com` from the Content Security Policy; the page no longer connects to YouTube.
+
+#### Try it
+
+- Open the landing page, press play on the hero video, and confirm the network tab shows only same-origin requests.
+
 ### [FIXED 2026-12-18] — Resolved dependency audit failures
 
 #### Fixed

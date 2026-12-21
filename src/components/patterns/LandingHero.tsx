@@ -9,32 +9,11 @@ import {
 } from 'motion/react';
 import { Check, ExternalLink, Link2 } from 'lucide-react';
 import { CopyableCode } from '../ui/CopyableCode';
-import { FakeCursor } from '../ui/FakeCursor';
 import { externalLinks, landingCopy } from '../../constants/landing';
 import { cx } from '../../lib/cx';
-import dashboardImage from '../../assets/images/es_dashboard.png';
+import { IntroVideo } from './IntroVideo';
 
 export type LandingHeroBackground = 'grid' | 'violet';
-
-const dashboardCursorPoints = [
-  { x: '72%', y: '70%' },
-  { x: '50%', y: '46%' },
-  { x: '36%', y: '51%' },
-  { x: '36%', y: '51%' },
-];
-
-function DashboardPreview() {
-  return (
-    <div className="relative overflow-hidden">
-      <img
-        src={dashboardImage}
-        alt="Edge Studio dashboard with the guided workspace open"
-        className="block h-auto w-full"
-      />
-      <FakeCursor points={dashboardCursorPoints} />
-    </div>
-  );
-}
 
 export function LandingHero({
   background = 'grid',
@@ -249,7 +228,7 @@ export function LandingHero({
               <i className="size-2 rounded-full bg-feedback-positive" />
               <span className="ml-2">edge-studio / overview</span>
             </div>
-            <DashboardPreview />
+            <IntroVideo />
           </div>
         </motion.div>
       </div>
