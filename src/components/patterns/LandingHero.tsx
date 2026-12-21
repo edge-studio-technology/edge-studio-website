@@ -37,14 +37,6 @@ export function LandingHero({
   const circleCursorX = useTransform(pointerX, (value) => value - 224);
   const circleCursorY = useTransform(pointerY, (value) => value - 224);
   const gridHighlightMask = useMotionTemplate`radial-gradient(circle 180px at ${pointerX}px ${pointerY}px, black 0%, rgba(0, 0, 0, 0.8) 42%, transparent 72%)`;
-  const parallaxX = useSpring(useMotionValue(0), {
-    stiffness: 120,
-    damping: 24,
-  });
-  const parallaxY = useSpring(useMotionValue(0), {
-    stiffness: 120,
-    damping: 24,
-  });
   function handlePointerMove(event: React.PointerEvent<HTMLElement>) {
     if (reduceMotion || event.pointerType === 'touch') return;
     const bounds = heroRef.current?.getBoundingClientRect();
@@ -53,8 +45,6 @@ export function LandingHero({
     const y = event.clientY - bounds.top;
     pointerX.set(x);
     pointerY.set(y);
-    parallaxX.set((x / bounds.width - 0.5) * 8);
-    parallaxY.set((y / bounds.height - 0.5) * 8);
     setActive(true);
   }
 
@@ -66,8 +56,6 @@ export function LandingHero({
 
   function handlePointerLeave() {
     setActive(false);
-    parallaxX.set(0);
-    parallaxY.set(0);
   }
 
   const reveal = reduceMotion ? undefined : { opacity: 0, y: 18 };
@@ -215,16 +203,9 @@ export function LandingHero({
             </a>
           </div>
         </motion.div>
-        <motion.div
-          style={{
-            x: reduceMotion ? 0 : parallaxX,
-            y: reduceMotion ? 0 : parallaxY,
-          }}
-        >
-          <div className="overflow-hidden rounded-soft shadow-[0_18px_45px_-28px_rgb(0_0_0/45%)]">
-            <IntroVideo />
-          </div>
-        </motion.div>
+        <div className="overflow-hidden rounded-soft shadow-[0_18px_45px_-28px_rgb(0_0_0/45%)]">
+          <IntroVideo />
+        </div>
       </div>
       <div
         id="install"
