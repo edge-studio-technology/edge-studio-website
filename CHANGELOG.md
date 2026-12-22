@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### [CHANGED 2026-12-21] — Hero video no longer moves with the pointer
+
+#### Changed
+
+- Removed the hover parallax from the hero video so it stays fully static; the background pointer glow is unchanged.
+
 ### [CHANGED 2026-12-21] — Hero video shown without app frame or tilt
 
 #### Changed
