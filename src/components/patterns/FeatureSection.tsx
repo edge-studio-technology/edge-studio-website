@@ -6,13 +6,15 @@ import { features, landingCopy } from '../../constants/landing';
 import devicesImage from '../../assets/images/es_data_source_devices.png';
 import workflowsImage from '../../assets/images/es_workflows_canvas.png';
 import proofsImage from '../../assets/images/es_integritas_stamp_ok.png';
+import marketplaceImage from '../../assets/images/es_marketplace.png';
 import minimaImage from '../../assets/images/es_minima.png';
 
 const tabColumns = [
-  'calc(100% - 12.75rem) 3.5rem 3.5rem 3.5rem',
-  '3.5rem calc(100% - 12.75rem) 3.5rem 3.5rem',
-  '3.5rem 3.5rem calc(100% - 12.75rem) 3.5rem',
-  '3.5rem 3.5rem 3.5rem calc(100% - 12.75rem)',
+  'calc(100% - 17rem) 3.5rem 3.5rem 3.5rem 3.5rem',
+  '3.5rem calc(100% - 17rem) 3.5rem 3.5rem 3.5rem',
+  '3.5rem 3.5rem calc(100% - 17rem) 3.5rem 3.5rem',
+  '3.5rem 3.5rem 3.5rem calc(100% - 17rem) 3.5rem',
+  '3.5rem 3.5rem 3.5rem 3.5rem calc(100% - 17rem)',
 ] as const;
 
 const typewriterWords = ['Connect', 'Automate', 'Prove', 'Share'] as const;
@@ -52,15 +54,15 @@ function TypewriterWords({ reduceMotion }: { reduceMotion: boolean }) {
   }, [characterCount, deleting, reduceMotion, word.length]);
 
   return (
-    <div className="mb-5 flex min-h-8 items-center font-mono text-lg font-semibold uppercase tracking-[0.14em] text-brand-02">
-      <span className="sr-only">Connect, automate, and prove</span>
+    <div className="mb-5 flex min-h-8 items-center font-mono text-lg font-semibold uppercase tracking-[0.14em] text-brand-01">
+      <span className="sr-only">Connect, automate, prove and share</span>
       <span aria-hidden="true" className="inline-flex min-w-[9ch] items-center">
         {reduceMotion
           ? typewriterWords.join(' · ')
           : word.slice(0, characterCount)}
         {!reduceMotion && (
           <motion.span
-            className="ml-1 h-6 w-0.5 bg-brand-02"
+            className="ml-1 h-6 w-0.5 bg-brand-01"
             animate={{ opacity: [1, 1, 0, 0] }}
             transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
           />
@@ -70,7 +72,15 @@ function TypewriterWords({ reduceMotion }: { reduceMotion: boolean }) {
   );
 }
 
-const featurePreviews = [
+type FeaturePreview = {
+  src: string;
+  alt: string;
+  position: string;
+  scale: number;
+  cursor?: readonly { x: string; y: string }[];
+};
+
+const featurePreviews: readonly FeaturePreview[] = [
   {
     src: devicesImage,
     alt: 'Edge Studio device input source picker',
@@ -108,6 +118,14 @@ const featurePreviews = [
     ],
   },
   {
+    // The live Marketplace as it is today (no listings yet); no fake cursor,
+    // so the slide shows the page as it is.
+    src: marketplaceImage,
+    alt: 'The Edge Data Marketplace home page, where listings published from Edge Studio appear',
+    position: '62% 18%',
+    scale: 1,
+  },
+  {
     src: minimaImage,
     alt: 'Edge Studio Minima ledger, node and container health dashboard',
     position: '50% 50%',
@@ -119,13 +137,13 @@ const featurePreviews = [
       { x: '51%', y: '86%' },
     ],
   },
-] as const;
+];
 
 function Preview({ index }: { index: number }) {
-  const preview = featurePreviews[index];
+  const preview = featurePreviews[index] ?? featurePreviews[0];
 
   return (
-    <div className="relative h-full overflow-hidden rounded-soft border border-grey-02 bg-grey-02 shadow-[0_18px_45px_-32px_rgb(0_0_0/0.55)]">
+    <div className="relative h-full overflow-hidden rounded-soft border border-line bg-grey-02">
       <img
         src={preview.src}
         alt={preview.alt}
@@ -135,7 +153,7 @@ function Preview({ index }: { index: number }) {
           transform: `scale(${preview.scale})`,
         }}
       />
-      <FakeCursor points={preview.cursor} />
+      {preview.cursor && <FakeCursor points={preview.cursor} />}
     </div>
   );
 }
@@ -149,30 +167,30 @@ export function FeatureSection() {
   return (
     <section
       id="features"
-      className="scroll-mt-20 border-b border-grey-02 bg-core-white sm:scroll-mt-24"
+      className="scroll-mt-20 border-b border-line bg-core-white sm:scroll-mt-24"
     >
       <div className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
         <div className="mb-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-01">
+          <span className="label-mono text-brand-01">
             {landingCopy.featuresEyebrow}
           </span>
           <h2 className="type-heading mt-4 max-w-2xl text-4xl">
             {landingCopy.featuresTitle}
           </h2>
         </div>
-        <div className="mb-14 grid overflow-hidden rounded-soft border border-grey-02 bg-core-white sm:mb-16 sm:grid-cols-2">
-          <div className="flex flex-col justify-center bg-core-black p-8 text-core-white sm:p-10">
+        <div className="mb-14 grid overflow-hidden rounded-soft border border-line bg-core-white sm:mb-16 sm:grid-cols-2">
+          <div className="flex flex-col justify-center border-b border-line bg-canvas p-8 sm:border-b-0 sm:border-r sm:p-10">
             <TypewriterWords reduceMotion={Boolean(reduceMotion)} />
             <h3 className="type-title">{landingCopy.dashboardTitle}</h3>
-            <p className="mt-2 text-sm text-grey-03">
+            <p className="mt-2 text-sm text-text-secondary">
               {landingCopy.dashboardText}
             </p>
           </div>
           <ul className="flex flex-col justify-center space-y-3 p-8 text-sm sm:p-10">
             {landingCopy.dashboardBullets.map((item) => (
               <li className="flex items-center gap-3" key={item}>
-                <span className="rounded-full bg-feedback-positive p-1 text-core-white">
-                  <Check size={12} />
+                <span className="rounded-full bg-success-soft p-1 text-success-text">
+                  <Check aria-hidden="true" size={12} />
                 </span>
                 {item}
               </li>
@@ -195,7 +213,7 @@ export function FeatureSection() {
                 transition={{ duration: 0.3, ease: 'easeOut' }}
               >
                 <motion.span
-                  className="inline-flex w-fit rounded-full bg-brand-01 p-3 text-core-white shadow-sm"
+                  className="inline-flex w-fit rounded-loose border border-accent-line bg-accent-soft p-3 text-brand-01"
                   initial={reduceMotion ? false : { rotate: -8, scale: 0.8 }}
                   animate={{ rotate: 0, scale: 1 }}
                   transition={{ duration: 0.35, ease: 'backOut' }}
