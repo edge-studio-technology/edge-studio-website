@@ -2,6 +2,36 @@
 
 ## [Unreleased]
 
+### [FIXED 2026-12-23] — Reduced-motion hydration error and small tap targets
+
+#### Fixed
+
+- The Features typewriter no longer causes a React hydration error (#418) for visitors who prefer reduced motion.
+- Text links in the download section, How it works and the closing call to action now have 44 px tap targets, and the intro video shows a keyboard focus outline.
+
+### [ADDED 2026-12-23] — Raspberry Pi, Mac and Windows downloads and multi-platform reskin
+
+#### Added
+
+- Download section (`#download`) right after the hero: equal cards for Raspberry Pi (copyable install command, verified install link, requirements), Mac (Apple Silicon and Intel `.dmg`) and Windows (`.exe`), each with its own version, size and plain install notes, plus a "What works where" table and links to releases, install guides and source.
+- Optional "Your computer" mark on the matching card, read from the browser's user agent only; nothing is stored or sent.
+- `src/constants/downloads.ts` with pinned download links, `npm run downloads:update` to refresh it from the public releases, and `npm run check:downloads` to verify every link, name, version and size (ADR 005).
+- `npm run check:wording` to fail a build that names the Pi outside agreed places or leaves "Coming soon" on something live.
+- Marketplace links in the navigation, How it works, closing call to action and footer; a Marketplace feature tab with a screenshot of the live Data Marketplace.
+
+#### Changed
+
+- Copy everywhere now presents Edge Studio as running on Raspberry Pi, Mac and Windows; the Pi stays the build with full hardware support. Page titles and descriptions follow.
+- Field Instrument look shared with the Edge Marketplace: black hero and download panels with grid lines and a purple glow, mono section labels, hairline borders, no heavy shadows.
+- The main hero and navigation button is now "Download"; the install block moved from the hero into the download section.
+- Project ideas are a six-card grid with "Works on" lines instead of a carousel that repeated every card.
+- "Why proof?" uses drawn illustrations instead of stock photos.
+- How it works "Share" and the roadmap's Marketplace are Available now; the roadmap adds "Desktop app for Mac and Windows".
+
+#### Try it
+
+- `npm run build && npm run check:wording && npm run check:downloads`, then open `#download` and try each button.
+
 ### [CHANGED 2026-12-21] — Hero video no longer moves with the pointer
 
 #### Changed
