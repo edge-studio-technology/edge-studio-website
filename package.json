@@ -22,7 +22,7 @@
     "motion": "^12.43.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "vike": "^0.4.260",
+    "vike": "^0.5.1",
     "vike-react": "^0.6.26"
   },
   "devDependencies": {
