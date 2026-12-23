@@ -8,7 +8,7 @@ import {
 import type { DownloadFile } from '../../../constants/downloads';
 import { cx } from '../../../lib/cx';
 import { PlatformIcon } from '../../ui/PlatformIcon';
-import { fileType, formatSize } from './format';
+import { formatSize } from './format';
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-dark';
@@ -69,7 +69,7 @@ export function PlatformCard({
         {summary}
       </p>
       <div className="mt-6 flex flex-1 flex-col gap-5">{children}</div>
-      <div className="mt-6 flex flex-col gap-2 border-t border-inverse-line pt-5">
+      <div className="mt-6 flex flex-col border-t border-inverse-line pt-3">
         {footer}
       </div>
     </article>
@@ -102,8 +102,8 @@ export function DownloadButton({
 
 export function FileMeta({ file }: { file: DownloadFile }) {
   return (
-    <p className="mt-2 font-mono text-xs text-inverse-muted">
-      v{file.version} · {fileType(file)} · {formatSize(file.sizeBytes)}
+    <p className="mt-2 font-mono text-xs whitespace-nowrap text-inverse-muted">
+      v{file.version} · {formatSize(file.sizeBytes)}
     </p>
   );
 }
@@ -145,7 +145,7 @@ export function CardLink({
       target={newTab ? '_blank' : undefined}
       rel={newTab ? 'noreferrer' : undefined}
       className={cx(
-        'inline-flex w-fit items-center gap-1 rounded-tight py-1 text-sm text-core-white underline decoration-inverse-line underline-offset-4 hover:decoration-accent-on-dark',
+        'inline-flex min-h-11 w-fit items-center gap-1 rounded-tight text-sm text-core-white underline decoration-inverse-line underline-offset-4 hover:decoration-accent-on-dark',
         focusRing,
       )}
     >

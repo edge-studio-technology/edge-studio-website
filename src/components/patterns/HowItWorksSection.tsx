@@ -41,7 +41,7 @@ export function HowItWorksSection() {
               <p className="mt-5 leading-relaxed text-text-secondary">{text}</p>
               {link && (
                 <a
-                  className="mt-auto inline-flex w-fit items-center gap-1.5 pt-5 text-sm font-semibold text-brand-01 underline-offset-4 hover:underline focus-visible:rounded-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-01"
+                  className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 pt-5 text-sm font-semibold text-brand-01 underline-offset-4 hover:underline focus-visible:rounded-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-01"
                   href={link.href}
                   rel="noreferrer"
                   target="_blank"

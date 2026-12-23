@@ -28,7 +28,7 @@
   --color-feedback-positive: #009966;
 
   /* Field Instrument additions, shared with the Edge Marketplace look */
-  --color-canvas: #f3f4f5;
+  --color-canvas: #f7f8f9; /* grey-05 text stays at 4.5:1 or more */
   --color-line: #e3e6e9;
   --color-accent-strong: #5533c4;
   --color-accent-soft: #f0ebfd;

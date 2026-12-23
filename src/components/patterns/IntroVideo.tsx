@@ -4,7 +4,7 @@ import introVideo from '../../assets/videos/es_intro_video.mp4';
 export function IntroVideo() {
   return (
     <video
-      className="block aspect-video w-full bg-core-black"
+      className="block aspect-video w-full bg-core-black focus:outline-2 focus:-outline-offset-2 focus:outline-accent-on-dark"
       src={introVideo}
       poster={posterImage}
       preload="none"

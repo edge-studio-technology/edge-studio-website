@@ -38,7 +38,7 @@ export function ClosingCtaSection() {
           </a>
         </div>
         <a
-          className="mt-10 inline-flex items-center gap-1 rounded-tight text-sm text-inverse-muted underline underline-offset-4 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-dark"
+          className="mt-10 inline-flex min-h-11 items-center gap-1 rounded-tight text-sm text-inverse-muted underline underline-offset-4 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-dark"
           href={externalLinks.issues}
           target="_blank"
           rel="noreferrer"

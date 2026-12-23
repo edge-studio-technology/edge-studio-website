@@ -1,4 +1,9 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Check } from 'lucide-react';
 import { FakeCursor } from '../ui/FakeCursor';
@@ -19,7 +24,24 @@ const tabColumns = [
 
 const typewriterWords = ['Connect', 'Automate', 'Prove', 'Share'] as const;
 
-function TypewriterWords({ reduceMotion }: { reduceMotion: boolean }) {
+const noopSubscribe = () => () => {};
+
+// The server cannot know the visitor's motion preference, so the first client
+// render must match the server HTML before the reduced-motion text is shown.
+function useHydrated() {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+}
+
+function TypewriterWords({
+  reduceMotion: prefersReducedMotion,
+}: {
+  reduceMotion: boolean;
+}) {
+  const reduceMotion = useHydrated() && prefersReducedMotion;
   const [wordIndex, setWordIndex] = useState(0);
   const [characterCount, setCharacterCount] = useState(0);
   const [deleting, setDeleting] = useState(false);
