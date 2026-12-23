@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ExternalLink, Link2, Menu, X } from 'lucide-react';
+import { ArrowLeft, Download, ExternalLink, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BrandMark } from '../ui/BrandMark';
 import { GithubMark } from '../ui/GithubMark';
 // import { RaspberryPiMark } from '../ui/RaspberryPiMark';
-import { externalLinks } from '../../constants/landing';
+import { externalLinks, landingCopy } from '../../constants/landing';
+
+const desktopLinkClass =
+  'flex min-h-11 items-center gap-1 rounded-tight px-1 text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white';
 
 export function Navbar({ legal = false }: { legal?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -49,7 +52,7 @@ export function Navbar({ legal = false }: { legal?: boolean }) {
             {/* <RaspberryPiMark variant='text' /> */}
           </div>
         </a>
-        <nav className="hidden items-center gap-5 text-sm lg:flex">
+        <nav className="hidden items-center gap-3 text-sm lg:flex xl:gap-5">
           {legal ? (
             <a
               className="flex min-h-11 items-center gap-2 rounded-tight px-1 text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white"
@@ -60,37 +63,35 @@ export function Navbar({ legal = false }: { legal?: boolean }) {
             </a>
           ) : (
             <>
-              <a
-                className="hidden min-h-11 items-center rounded-tight px-1 text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white sm:flex"
-                href="/#build-ideas"
-              >
+              <a className={desktopLinkClass} href="/#build-ideas">
                 Build ideas
               </a>
-              <a
-                className="hidden min-h-11 items-center rounded-tight px-1 text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white sm:flex"
-                href="/#how-it-works"
-              >
+              <a className={desktopLinkClass} href="/#how-it-works">
                 How it works
               </a>
-              <a
-                className="hidden min-h-11 items-center rounded-tight px-1 text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white sm:flex"
-                href="/#features"
-              >
+              <a className={desktopLinkClass} href="/#features">
                 Features
               </a>
-              <a
-                className="hidden min-h-11 items-center rounded-tight px-1 text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white sm:flex"
-                href="/#roadmap"
-              >
+              <a className={desktopLinkClass} href="/#roadmap">
                 Roadmap
               </a>
               <a
-                className="gap-detail-next rounded-loose inline-flex h-8 w-fit items-center justify-center overflow-clip border border-transparent bg-surface-accent px-detail-close type-meta text-text-inverse transition-colors duration-200 hover:bg-surface-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white"
+                className={desktopLinkClass}
+                href={externalLinks.marketplace}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {landingCopy.marketplaceLink}
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+              <a
+                className={desktopLinkClass}
                 href={externalLinks.docs}
                 target="_blank"
                 rel="noreferrer"
               >
-                Docs <Link2 size={16} />
+                {landingCopy.docsLink}
+                <ExternalLink size={14} aria-hidden="true" />
               </a>
               <a
                 aria-label="View on GitHub"
@@ -100,6 +101,13 @@ export function Navbar({ legal = false }: { legal?: boolean }) {
                 rel="noreferrer"
               >
                 <GithubMark size={20} />
+              </a>
+              <a
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-loose border border-transparent bg-brand-01 px-4 text-sm font-medium text-core-white transition-colors duration-200 hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white"
+                href="/#download"
+              >
+                {landingCopy.downloadCta}
+                <Download size={16} aria-hidden="true" />
               </a>
             </>
           )}
@@ -154,6 +162,14 @@ export function Navbar({ legal = false }: { legal?: boolean }) {
               ) : (
                 <>
                   <a
+                    className="inline-flex h-11 w-fit items-center justify-center gap-2 rounded-loose border border-transparent bg-brand-01 px-5 text-base font-medium text-core-white transition-colors duration-200 hover:bg-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white"
+                    href="/#download"
+                    onClick={closeMenu}
+                  >
+                    {landingCopy.downloadCta}
+                    <Download size={18} aria-hidden="true" />
+                  </a>
+                  <a
                     className="flex min-h-11 items-center rounded-tight text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white"
                     href="/#build-ideas"
                     onClick={closeMenu}
@@ -180,6 +196,16 @@ export function Navbar({ legal = false }: { legal?: boolean }) {
                     onClick={closeMenu}
                   >
                     Roadmap
+                  </a>
+                  <a
+                    className="flex min-h-11 items-center gap-1 rounded-tight text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white"
+                    href={externalLinks.marketplace}
+                    onClick={closeMenu}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>{landingCopy.marketplaceLink}</span>
+                    <ExternalLink size={16} aria-hidden="true" />
                   </a>
                   <a
                     className="flex min-h-11 items-center gap-1 rounded-tight text-grey-03 hover:text-core-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-core-white"

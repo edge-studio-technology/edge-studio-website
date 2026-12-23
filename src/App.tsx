@@ -1,6 +1,7 @@
 import {
   BuildIdeasSection,
   ClosingCtaSection,
+  DownloadSection,
   FeatureSection,
   HowItWorksSection,
   LandingHero,
@@ -17,7 +18,8 @@ function App() {
     <div className="min-h-screen bg-grey-01 text-text-primary">
       <Navbar />
       <main id="top">
-        <LandingHero background="violet" />
+        <LandingHero />
+        <DownloadSection />
         <WhyProofSection />
         <BuildIdeasSection />
         <HowItWorksSection />
@@ -29,7 +31,7 @@ function App() {
         >
           <div className="mx-auto max-w-6xl px-5 py-20 lg:px-8 lg:py-28">
             <div className="mb-10 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-01">
+              <span className="label-mono text-brand-01">
                 {landingCopy.roadmapEyebrow}
               </span>
               <h2 className="type-heading mt-4 text-4xl">

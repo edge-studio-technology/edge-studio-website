@@ -15,24 +15,32 @@ export function CopyableCode({ value }: { value: string }) {
   }
 
   return (
-    <div className="flex items-center gap-2 rounded-xl bg-slate-100 p-3">
-      <b className="mr-2 text-brand-02">$</b>
-      <code className="flex-1 break-all text-xs text-slate-700 font-mono">
+    <div className="flex min-w-0 items-start gap-2 rounded-loose border border-inverse-line bg-white/[0.04] p-2 pl-3">
+      <span
+        aria-hidden="true"
+        className="py-3 font-mono text-xs font-semibold text-accent-on-dark"
+      >
+        $
+      </span>
+      <code className="min-w-0 flex-1 py-3 font-mono text-xs leading-relaxed break-all text-grey-02">
         {value}
       </code>
       <button
         type="button"
         onClick={handleCopy}
-        aria-label={copied ? 'Copied' : 'Copy to clipboard'}
+        aria-label="Copy command to clipboard"
         title={copied ? 'Copied' : 'Copy'}
-        className="grid size-11 shrink-0 place-items-center rounded-soft border-0 bg-slate-200 text-slate-700 hover:bg-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-01"
+        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-loose border border-inverse-line text-core-white transition-colors hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-dark"
       >
         {copied ? (
-          <Check size={14} aria-hidden="true" />
+          <Check size={16} aria-hidden="true" />
         ) : (
-          <Copy size={14} aria-hidden="true" />
+          <Copy size={16} aria-hidden="true" />
         )}
       </button>
+      <span className="sr-only" aria-live="polite">
+        {copied ? 'Copied to clipboard' : ''}
+      </span>
     </div>
   );
 }
