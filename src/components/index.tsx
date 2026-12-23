@@ -43,6 +43,7 @@ export {
 export { FeatureSection } from './patterns/FeatureSection';
 export { BuildIdeasSection } from './patterns/BuildIdeasSection';
 export { ClosingCtaSection } from './patterns/ClosingCtaSection';
+export { DownloadSection } from './patterns/DownloadSection';
 export { HowItWorksSection } from './patterns/HowItWorksSection';
 export { LandingHero } from './patterns/LandingHero';
 export { PoweredBySection } from './patterns/PoweredBySection';
