@@ -20,7 +20,7 @@
     "@fontsource/hanken-grotesk": "^5.3.0",
     "lucide-react": "^1.37.0",
     "motion": "^12.43.0",
-    "react": "^19.2.7",
+    "react": "^19.3.1",
     "react-dom": "^19.2.7",
     "vike": "^0.4.260",
     "vike-react": "^0.6.26"
@@ -29,7 +29,7 @@
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.13.2",
-    "@types/react": "^19.2.18",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "eslint": "^10.6.0",
