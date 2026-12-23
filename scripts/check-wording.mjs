@@ -33,7 +33,7 @@ const VOID_ELEMENTS = new Set([
 ]);
 const RAW_TEXT_ELEMENTS = new Set(['script', 'style']);
 const CHECKED_ATTRIBUTES = ['alt', 'aria-label', 'title'];
-const PI_PATTERN = /Raspberry Pi|\bPi\b/g;
+const PI_PATTERN = /raspberry\s+pi|\bpi\b/gi;
 const COMING_SOON_PATTERN = /coming soon/gi;
 
 function decodeEntities(text) {
@@ -132,15 +132,24 @@ export function collectText(html) {
     );
     const element = { name, attributes };
 
+    // The page descriptions list all three platforms on purpose; every other
+    // meta content (og:title and so on) is checked like visible text.
+    const metaKey = (
+      attributes.name ??
+      attributes.property ??
+      ''
+    ).toLowerCase();
     const isMetaDescription =
       name === 'meta' &&
-      (attributes.name ?? '').toLowerCase() === 'description';
+      (metaKey === 'description' || metaKey === 'og:description');
     if (!isMetaDescription) {
       stack.push(element);
       for (const attribute of CHECKED_ATTRIBUTES) {
         if (attribute in attributes)
           push(attributes[attribute], `<${name} ${attribute}>`);
       }
+      if (name === 'meta' && 'content' in attributes)
+        push(attributes.content, `<meta ${metaKey || 'content'}>`);
       stack.pop();
     }
 
@@ -165,7 +174,10 @@ function context(text, start, length) {
   return `${from > 0 ? '…' : ''}${text.slice(from, to)}${to < text.length ? '…' : ''}`;
 }
 
-export function checkWording(html) {
+export function checkWording(rawHtml) {
+  // React separates joined text with <!-- --> comments; drop all comments first
+  // so a phrase split by one ("Coming<!-- --> soon") is still seen whole.
+  const html = rawHtml.replace(/<!--[\s\S]*?-->/g, '');
   const failures = [];
   const allowedPi = [];
   for (const piece of collectText(html)) {
@@ -218,6 +230,14 @@ function selfTest() {
       html: `<html><body><ul><li data-unreleased>Coming soon</li><li><span aria-label="Marketplace, coming soon">Marketplace</span></li>
         <li><svg><circle r="1"/></svg>Coming Soon</li></ul></body></html>`,
       expectFailures: 2,
+      expectAllowed: 0,
+    },
+    {
+      name: 'split, lower-case and meta wording',
+      html: `<html><head><meta property="og:title" content="Build Raspberry Pi projects">
+        <meta property="og:description" content="Runs on Raspberry Pi, Mac and Windows."></head>
+        <body><p>Marketplace: Coming<!-- --> soon</p><p>Built for the raspberry pi.</p></body></html>`,
+      expectFailures: 3,
       expectAllowed: 0,
     },
   ];

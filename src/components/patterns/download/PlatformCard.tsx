@@ -20,6 +20,7 @@ export function PlatformCard({
   summaryPiOk,
   isVisitorPlatform,
   piOk,
+  anchorId,
   children,
   footer,
 }: {
@@ -29,16 +30,19 @@ export function PlatformCard({
   summaryPiOk?: boolean;
   isVisitorPlatform: boolean;
   piOk?: boolean;
+  /** Keeps old links such as /#install working. */
+  anchorId?: string;
   children: ReactNode;
   footer: ReactNode;
 }) {
   const titleId = `download-${platform}-title`;
   return (
     <article
+      id={anchorId}
       aria-labelledby={titleId}
       data-pi-ok={piOk ? '' : undefined}
       className={cx(
-        'relative z-10 flex flex-col rounded-soft border bg-white/[0.03] p-6',
+        'relative z-10 flex scroll-mt-24 flex-col rounded-soft border bg-core-black p-6',
         isVisitorPlatform ? 'border-accent-on-dark/70' : 'border-inverse-line',
       )}
     >

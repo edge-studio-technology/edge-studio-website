@@ -45,6 +45,7 @@ export function DownloadSection() {
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           <PlatformCard
             platform="pi"
+            anchorId="install"
             name={pi.name}
             summary={pi.summary}
             isVisitorPlatform={hint === 'pi'}
@@ -92,7 +93,11 @@ export function DownloadSection() {
                 <DownloadButton
                   href={macArm64.url}
                   label={mac.appleSilicon}
-                  ariaLabel={downloadLabel(macArm64, 'Mac with Apple Silicon')}
+                  ariaLabel={downloadLabel(
+                    macArm64,
+                    mac.appleSilicon,
+                    'Mac with Apple Silicon',
+                  )}
                 />
                 <FileMeta file={macArm64} />
               </div>
@@ -100,7 +105,7 @@ export function DownloadSection() {
                 <DownloadButton
                   href={macX64.url}
                   label={mac.intel}
-                  ariaLabel={downloadLabel(macX64, 'Mac with Intel')}
+                  ariaLabel={downloadLabel(macX64, mac.intel, 'Mac with Intel')}
                 />
                 <FileMeta file={macX64} />
               </div>
@@ -131,11 +136,13 @@ export function DownloadSection() {
               <DownloadButton
                 href={windowsX64.url}
                 label={windows.button}
-                ariaLabel={downloadLabel(windowsX64, 'Windows')}
+                ariaLabel={downloadLabel(windowsX64, windows.button, 'Windows')}
               />
               <FileMeta file={windowsX64} />
             </div>
-            <Note label="Requirements">{windows.requirements}</Note>
+            <Note label={windows.requirementsLabel}>
+              {windows.requirements}
+            </Note>
             <Note label={windows.signedLabel}>{windows.smartScreen}</Note>
           </PlatformCard>
         </div>

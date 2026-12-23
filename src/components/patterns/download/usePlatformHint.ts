@@ -9,8 +9,10 @@ export function detectPlatform(
   platform: string,
 ): PlatformId | null {
   if (/Windows/i.test(userAgent)) return 'windows';
-  if (/iPhone|iPad|iPod/i.test(userAgent)) return null;
-  if (/Macintosh|Mac OS X/i.test(userAgent)) return 'mac';
+  if (/iPhone|iPad|iPod|Android/i.test(userAgent)) return null;
+  // iPadOS reports a Mac user agent; a touch screen gives it away.
+  if (/Macintosh|Mac OS X/i.test(userAgent))
+    return navigator.maxTouchPoints > 1 ? null : 'mac';
   if (
     /Linux/i.test(userAgent) &&
     /armv7l|aarch64/i.test(`${userAgent} ${platform}`)

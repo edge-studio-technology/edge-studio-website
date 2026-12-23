@@ -23,7 +23,7 @@ export function CapabilityMatrix() {
       <p data-pi-ok="" className="mt-2 max-w-2xl text-sm text-inverse-muted">
         {landingCopy.capabilitiesText}
       </p>
-      <div className="mt-6 overflow-x-auto rounded-soft border border-inverse-line">
+      <div className="mt-6 overflow-x-auto rounded-soft border border-inverse-line bg-core-black">
         <table
           aria-labelledby="capabilities-title"
           className="w-full border-collapse text-left text-sm"

@@ -36,9 +36,11 @@ export function SiteFooter({ legal = false }: { legal?: boolean }) {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-xs text-text-secondary sm:flex-row sm:items-start lg:px-8">
-        {!legal && <span>{landingCopy.footerText}</span>}
-        <div className="flex flex-col gap-2 sm:ml-auto sm:items-end">
-          <div className="flex flex-wrap gap-x-5 gap-y-2 sm:justify-end">
+        {!legal && (
+          <span className="sm:leading-11">{landingCopy.footerText}</span>
+        )}
+        <div className="flex flex-col sm:ml-auto sm:items-end">
+          <div className="flex flex-wrap gap-x-5 gap-y-0 sm:justify-end">
             <FooterLink href="/#download">{landingCopy.downloadCta}</FooterLink>
             {!legal &&
               inPageLinks.map(({ href, label }) => (
@@ -47,7 +49,7 @@ export function SiteFooter({ legal = false }: { legal?: boolean }) {
                 </FooterLink>
               ))}
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 sm:justify-end">
+          <div className="flex flex-wrap gap-x-5 gap-y-0 sm:justify-end">
             <FooterLink external href={externalLinks.marketplace}>
               {landingCopy.marketplaceLink}{' '}
               <ExternalLink size={14} aria-hidden="true" />
@@ -60,7 +62,7 @@ export function SiteFooter({ legal = false }: { legal?: boolean }) {
               GitHub <ExternalLink size={14} aria-hidden="true" />
             </FooterLink>
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 sm:justify-end">
+          <div className="flex flex-wrap gap-x-5 gap-y-0 sm:justify-end">
             <FooterLink href="/terms">Terms</FooterLink>
             <FooterLink href="/privacy">Privacy</FooterLink>
           </div>

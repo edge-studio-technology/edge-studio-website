@@ -71,8 +71,7 @@ export const externalLinks = {
   docs: `${appRepo}/wiki`,
   issues: `${appRepo}/issues`,
   releases: `${appRepo}/releases`,
-  installScript: `${appRepo}/blob/main/install.sh`,
-  installGuides: `${appRepo}#installation-on-raspberry-pi`,
+  installGuides: `${appRepo}#readme`,
   installGuidePi: `${appRepo}#installation-on-raspberry-pi`,
   installGuideMac: `${appRepo}#installation-on-macos`,
   installGuideWindows: `${appRepo}#installation-on-windows`,
@@ -99,13 +98,12 @@ export const landingCopy = {
   downloadEyebrow: 'Download',
   downloadTitle: 'Get Edge Studio for the computer it will run on.',
   downloadText:
-    'Three builds, all free and open source. Each keeps its data on that computer and only sends what you choose to connect.',
+    'Three builds, all free and open source. Each keeps your data on that computer; beyond its own Minima node, it only sends data to the services you connect.',
   downloadYourComputer: 'Your computer',
-  downloadVersion: 'Version',
   downloadReleaseNotes: 'Release notes',
   capabilitiesTitle: 'What works where',
   capabilitiesText:
-    'The desktop app offers everything that does not need Raspberry Pi hardware.',
+    'The desktop app offers everything that does not need Raspberry Pi hardware. MQTT devices need a broker they can reach; the Raspberry Pi build can run one locally.',
   capabilitiesSource: 'Full capability guide',
   downloadLinks: {
     releases: 'All releases',
@@ -174,7 +172,7 @@ export const platformCards = {
     verifiedLink: 'Verified install: pin a release and check its checksum',
     requirementsLabel: 'Requirements',
     requirements:
-      'Raspberry Pi OS or another Debian-based Linux, an internet connection and sudo. The installer sets up Docker if it is missing.',
+      'A Debian-based Linux with apt-get and Python 3, an internet connection and sudo. The installer sets up Docker if it is missing.',
     guideLink: 'Raspberry Pi install guide',
   },
   mac: {
@@ -198,6 +196,7 @@ export const platformCards = {
     button: 'Download for Windows',
     requirements:
       'Windows 10 and 11, 64-bit. Installs for your user only, no admin rights needed.',
+    requirementsLabel: 'Requirements',
     signedLabel: 'Signed by Minima AG',
     smartScreen:
       'While a release is new, SmartScreen may show “Windows protected your PC”. Check that the publisher is Minima AG, then choose More info → Run anyway.',
@@ -364,7 +363,7 @@ export const features: Feature[] = [
     text: 'Publish proof-backed data from Edge Studio to the Data Marketplace.',
     Icon: Store,
     detail:
-      'Publish a dataset or a live stream from a verified source, and get paid in Minima when buyers purchase it.',
+      'Publish a dataset or a live stream from a verified source; earnings go to your node’s own Minima wallet.',
   },
   {
     title: 'Ledger',
@@ -391,7 +390,7 @@ export const roadmap: RoadmapItem[] = [
   {
     phase: statusLabels.availableNow,
     title: 'Marketplace',
-    text: 'Publish proof-backed datasets and live streams on the Data Marketplace, and get paid in Minima.',
+    text: 'Publish proof-backed datasets and live streams on the Data Marketplace, with earnings paid to your node’s Minima wallet.',
     state: 'active',
   },
   {

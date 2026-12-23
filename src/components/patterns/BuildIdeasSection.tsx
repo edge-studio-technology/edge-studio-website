@@ -27,7 +27,6 @@ export function BuildIdeasSection() {
           {buildIdeas.map(({ title, text, worksOn, Icon, mentionsPi }) => (
             <li
               className="flex flex-col rounded-soft border border-line bg-core-white p-6"
-              data-pi-ok={mentionsPi || undefined}
               key={title}
             >
               <Icon aria-hidden="true" className="text-brand-01" size={28} />
@@ -39,7 +38,12 @@ export function BuildIdeasSection() {
                 <span className="label-mono block text-text-secondary">
                   {landingCopy.buildIdeasWorksOn}
                 </span>
-                <span className="mt-1 block">{worksOn}</span>
+                <span
+                  className="mt-1 block"
+                  data-pi-ok={mentionsPi || undefined}
+                >
+                  {worksOn}
+                </span>
               </p>
             </li>
           ))}

@@ -28,7 +28,7 @@ export function CopyableCode({ value }: { value: string }) {
       <button
         type="button"
         onClick={handleCopy}
-        aria-label={copied ? 'Copied' : 'Copy command to clipboard'}
+        aria-label="Copy command to clipboard"
         title={copied ? 'Copied' : 'Copy'}
         className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-loose border border-inverse-line text-core-white transition-colors hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-on-dark"
       >

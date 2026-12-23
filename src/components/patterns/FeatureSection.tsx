@@ -106,13 +106,13 @@ const featurePreviews: readonly FeaturePreview[] = [
   {
     src: devicesImage,
     alt: 'Edge Studio device input source picker',
-    position: '50% 48%',
-    scale: 1.08,
+    position: '50% 50%',
+    scale: 1,
     cursor: [
-      { x: '35%', y: '44%' },
-      { x: '65%', y: '44%' },
-      { x: '65%', y: '69%' },
-      { x: '65%', y: '69%' },
+      { x: '30%', y: '30%' },
+      { x: '72%', y: '42%' },
+      { x: '72%', y: '76%' },
+      { x: '72%', y: '76%' },
     ],
   },
   {
@@ -219,7 +219,7 @@ export function FeatureSection() {
             ))}
           </ul>
         </div>
-        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+        <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr] xl:items-stretch">
           <div className="flex flex-col rounded-soft bg-core-white p-6 sm:p-8">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -281,7 +281,7 @@ export function FeatureSection() {
               })}
             </div>
           </div>
-          <div className="h-80 overflow-hidden sm:h-96 lg:h-auto">
+          <div className="h-80 overflow-hidden sm:h-96 xl:h-auto">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={feature.title}
