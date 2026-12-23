@@ -79,9 +79,6 @@ export const externalLinks = {
   verifiedInstall: `${appRepo}#verified-install-recommended`,
   capabilities: `${appRepo}/blob/main/docs/guides/supported-capabilities.md`,
   marketplace: 'https://market.edgestudio.technology/',
-  // LEGACY (package 0 scaffold): removed at merge once package C stops using them.
-  gettingStarted: `${appRepo}/wiki/Getting-Started`,
-  starterProjects: `${appRepo}/wiki/Starter-Projects`,
 } as const;
 
 export const piInstallCommand =
@@ -165,12 +162,6 @@ export const landingCopy = {
     'Open a GitHub issue, request a device guide, or tell us what module/data source you want next.',
 
   footerText: 'Edge Studio — build verifiable projects on your own hardware.',
-
-  // LEGACY (package 0 scaffold): removed at merge once package C stops using them.
-  heroSupport: '',
-  installTitle: '',
-  installText: '',
-  installLink: '',
 } as const;
 
 export const platformCards = {
