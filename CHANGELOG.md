@@ -8,6 +8,7 @@
 
 - The Features typewriter no longer causes a React hydration error (#418) for visitors who prefer reduced motion.
 - Text links in the download section, How it works and the closing call to action now have 44 px tap targets, and the intro video shows a keyboard focus outline.
+- Feature tab labels no longer clip between 1024 and 1280 px wide; the footer link rows no longer leave large gaps.
 
 ### [ADDED 2026-12-23] — Raspberry Pi, Mac and Windows downloads and multi-platform reskin
 
@@ -18,6 +19,7 @@
 - `src/constants/downloads.ts` with pinned download links, `npm run downloads:update` to refresh it from the public releases, and `npm run check:downloads` to verify every link, name, version and size (ADR 005).
 - `npm run check:wording` to fail a build that names the Pi outside agreed places or leaves "Coming soon" on something live.
 - Marketplace links in the navigation, How it works, closing call to action and footer; a Marketplace feature tab with a screenshot of the live Data Marketplace.
+- Old `/#install` links land on the Raspberry Pi card.
 
 #### Changed
 
