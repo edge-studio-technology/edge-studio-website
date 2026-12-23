@@ -51,11 +51,7 @@ function PartnerIcon({
 
   return (
     <motion.div animate={controls} initial={false}>
-      <img
-        alt=""
-        className="size-24 object-contain drop-shadow-[0_18px_16px_rgb(0_0_0/0.22)] sm:size-28"
-        src={iconSrc}
-      />
+      <img alt="" className="size-24 object-contain sm:size-28" src={iconSrc} />
     </motion.div>
   );
 }
@@ -66,11 +62,11 @@ export function PoweredBySection() {
   return (
     <section
       aria-labelledby="powered-by-title"
-      className="border-b border-grey-02 bg-grey-01"
+      className="border-b border-line bg-grey-01"
     >
       <div className="mx-auto grid max-w-6xl px-5 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-28">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-01">
+          <span className="label-mono text-brand-01">
             {landingCopy.poweredByEyebrow}
           </span>
           <h2
@@ -87,7 +83,7 @@ export function PoweredBySection() {
         <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:mt-16 sm:flex-row sm:items-stretch sm:gap-6 lg:mt-0">
           {partners.map(({ href, iconSrc, name, wordmarkSrc }, index) => (
             <motion.a
-              className={`group relative flex w-full max-w-xs flex-col items-center gap-5 rounded-soft border border-grey-02 bg-core-white p-6 transition-colors duration-300 hover:border-brand-01/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-01 sm:w-56 ${index === 0 ? 'sm:order-2 sm:-translate-y-5' : 'sm:order-1 sm:translate-y-5'}`}
+              className={`group relative flex w-full max-w-xs flex-col items-center gap-5 rounded-soft border border-line bg-core-white p-6 transition-colors duration-300 hover:border-accent-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-01 sm:w-56 ${index === 0 ? 'sm:order-2 sm:-translate-y-5' : 'sm:order-1 sm:translate-y-5'}`}
               href={href}
               key={name}
               rel="noreferrer"
@@ -105,9 +101,10 @@ export function PoweredBySection() {
                 className="h-7 w-32 object-contain"
                 src={wordmarkSrc}
               />
-              <span className="flex w-full items-center justify-center gap-1.5 border-t border-grey-02 pt-4 text-sm font-medium text-brand-01">
+              <span className="flex w-full items-center justify-center gap-1.5 border-t border-line pt-4 text-sm font-medium text-brand-01">
                 Learn about {name}
                 <ArrowUpRight
+                  aria-hidden="true"
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   size={16}
                 />
